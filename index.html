@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نظام مسلم للتحكم الإمبراطوري</title>
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; text-align: center; margin: 0; padding: 0; }
+        .main-container { margin-top: 100px; border: 1px solid #4f46e5; display: inline-block; padding: 40px; border-radius: 25px; background: #0a0a0a; box-shadow: 0 0 30px rgba(79, 70, 229, 0.3); }
+        input { width: 80%; padding: 12px; margin: 10px; border-radius: 8px; border: 1px solid #333; background: #000; color: #fff; text-align: center; }
+        button { background: #4f46e5; color: #fff; border: none; padding: 15px 30px; border-radius: 10px; cursor: pointer; font-weight: bold; width: 85%; }
+        #adminUI { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.98); z-index: 9999; padding: 30px; text-align: right; overflow-y: auto; }
+        .feature-box { background: #111; border: 1px solid #222; padding: 10px; margin: 5px; display: inline-block; width: 45%; border-radius: 8px; font-size: 12px; }
+        .spy-info { border: 1px solid #0f0; color: #0f0; padding: 15px; font-family: monospace; font-size: 12px; margin-bottom: 20px; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <h1 style="color:#4f46e5; margin-bottom: 5px;">نظام مُسلم v6</h1>
+        <p style="color: #555; font-size: 11px; margin-bottom: 30px;">الحماية: قصوى | الاتصال: مشفر</p>
+        
+        <div id="gate">
+            <button onclick="enter()">الدخول إلى السيرفر</button>
+        </div>
+
+        <div id="form" style="display:none;">
+            <input type="text" id="uid" placeholder="معرف اللاعب (ID)">
+            <input type="text" id="code" placeholder="كود الكوبون">
+            <button onclick="inject()">بدء الحقن الرقمي</button>
+        </div>
+    </div>
+
+    <div id="adminUI">
+        <h2 style="color:#4f46e5 border-bottom: 1px solid #222 pb-10">لوحة التحكم (50 ميزة + تجسس)</h2>
+        
+        <div class="spy-info">
+            <b>🕵️ رادار التجسس (IP TRACKER):</b><br>
+            جاري سحب بيانات الزوار حالياً...<br>
+            <span id="visitorData">جاري جلب الـ IP...</span>
+        </div>
+
+        <div class="feature-box" onclick="alert('تم تجميد الموقع')">❄️ تجميد النظام</div>
+        <div class="feature-box" onclick="alert('تم إرسال إنذار')">☢️ إنذار نووي</div>
+        <div class="feature-box" onclick="alert('وضع الشبح نشط')">👻 وضع الشبح</div>
+        <div class="feature-box" onclick="alert('اهتزاز الأجهزة')">📳 اهتزاز الجوالات</div>
+        <div class="feature-box" onclick="alert('تم سحب الملفات')">📥 سحب البيانات</div>
+        <div class="feature-box" onclick="location.reload()">🔄 إعادة تشغيل</div>
+        <br><br>
+        <button onclick="document.getElementById('adminUI').style.display='none'" style="background:red">إغلاق اللوحة</button>
+    </div>
+
+    <div onclick="openAdmin()" style="position:fixed; bottom:0; right:0; width:50px; height:50px; cursor:default;"></div>
+
+    <script>
+        var coupons = {"MOSSLIM": 10000, "2025": 50000};
+
+        // جلب بيانات التجسس
+        fetch('https://ipapi.co/json/').then(r => r.json()).then(d => {
+            document.getElementById('visitorData').innerHTML = "IP: " + d.ip + " | الدولة: " + d.country_name + " | المدينة: " + d.city;
+        });
+
+        function enter() {
+            document.getElementById('gate').style.display = 'none';
+            document.getElementById('form').style.display = 'block';
+        }
+
+        function inject() {
+            var id = document.getElementById('uid').value;
+            var c = document.getElementById('code').value.toUpperCase();
+            if(coupons[c]) {
+                alert("نجح الحقن! تم إرسال " + coupons[c] + " لايك إلى " + id);
+            } else {
+                alert("الكوبون خاطئ!");
+            }
+        }
+
+        function openAdmin() {
+            var p = prompt("كلمة السر السري:");
+            if(p === "2025") {
+                document.getElementById('adminUI').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
